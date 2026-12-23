@@ -225,15 +225,19 @@ def main():
     ap.add_argument("--keys", default="")
     ap.add_argument("--keys-file", default="")
     ap.add_argument("--slugs", default="")
+    ap.add_argument("--slugs-file", default="")
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--questions", type=int, default=0)
     ap.add_argument("--history", type=int, default=0)
+    ap.add_argument("--qres", type=int, default=1, help="question result pages per category fetched in 'all'")
     a = ap.parse_args()
 
     keys = [k for k in a.keys.split(",") if k]
     if a.keys_file:
         keys += [l.strip() for l in Path(a.keys_file).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     slugs = [s for s in a.slugs.split(",") if s]
+    if a.slugs_file:
+        slugs += [l.strip() for l in Path(a.slugs_file).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
 
     if a.cmd in ("index", "categories", "questions", "all"):
         g = GenRank()
@@ -246,20 +250,20 @@ def main():
         else:
             step_index(g)
             step_categories(g, keys, a.top, a.questions, a.history)
-            # questions for result pages: top 1-2 questions of each category (from the stage)
-            qslugs = list(slugs)
+            # question result pages: explicit slugs + top N questions of each category
+            chosen = list(slugs)
             for k in keys:
                 qf = stage_path(f"questions_{k}")
-                if qf.exists():
+                if qf.exists() and a.qres > 0:
                     qd = jload(qf)
-                    for q in qd.get("questions", [])[:2]:
-                        if q.get("slug") and q.get("status") == "active":
-                            qslugs.append(q["slug"])
-            seen = []
-            for s in qslugs:
-                if s not in seen:
-                    seen.append(s)
-            step_questions(g, seen)
+                    got = 0
+                    for q in qd.get("questions", []):
+                        if got >= a.qres:
+                            break
+                        if q.get("slug") and q.get("status") == "active" and q["slug"] not in chosen:
+                            chosen.append(q["slug"])
+                            got += 1
+            step_questions(g, chosen)
             assemble()
     else:
         assemble()

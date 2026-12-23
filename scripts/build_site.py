@@ -192,7 +192,7 @@ def head(title, desc, rel, canonical, og_img, ld=None, page_type="website"):
 {ld_tag}</head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-{('<div style="background:#d7431c;color:#fff7ec;font-weight:800;font-size:13px;text-align:center;padding:8px 12px">샘플 데이터 미리보기 — 실제 GenRank.com API 스냅샷으로 골 교체됩니다</div>' if PROVISIONAL else '')}
+{('<div style="background:#d7431c;color:#fff7ec;font-weight:800;font-size:13px;text-align:center;padding:8px 12px">샘플 데이터 미리보기 — 실제 GenRank.com API 스냅샷으로 곧 교체됩니다</div>' if PROVISIONAL else '')}
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="{rel}index.html"><span class="seal" aria-hidden="true">싱</span>AI 취향 싱크로율<small>GenRank.com 데이터</small></a>
