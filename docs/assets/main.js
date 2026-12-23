@@ -93,34 +93,18 @@
     });
     var roots = shuffle(Object.keys(byRoot));
     var chosen = [];
-    var i = 0;
-    while (chosen.length < n && i < 200) {
-      var r = roots[(i * 7 + Math.floor(i / roots.length)) % roots.length] || roots[i % roots.length];
+    // first pass: at most one category per root group
+    roots.forEach(function (r) {
+      if (chosen.length >= n || !byRoot[r].length) return;
       var arr = byRoot[r];
-      if (arr && arr.length) {
-        var c = arr.splice(Math.floor(Math.random() * arr.length), 1)[0];
-        if (chosen.indexOf(c) === -1) chosen.push(c);
-      }
-      i++;
-      if (i % roots.length === 0) shuffle(roots);
-    }
-    // fallback if roots ran dry
-    while (chosen.length < n && pool.length) {
-      var c2 = pool[Math.floor(Math.random() * pool.length)];
-      if (chosen.indexOf(c2) === -1) chosen.push(c2);
-    }
-    return chosen.slice(0, n).map(buildRound);
-  }
-
-  function show(section) {
-    ['hero', 'game', 'result'].forEach(function (id) {
-      var n = $(id);
-      if (!n) return;
-      if (id === section) n.classList.add(id === 'hero' ? 'hero' : (id === 'game' ? 'game' : 'result') + ' on');
+      chosen.push(arr.splice(Math.floor(Math.random() * arr.length), 1)[0]);
     });
-    if (section === 'game') $('game').classList.add('on');
-    if (section === 'result') $('result').classList.add('on');
-    if (section === 'hero') { $('game').classList.remove('on'); $('result').classList.remove('on'); }
+    // second pass: fill the rest from whatever is left in any group
+    var rest = [];
+    roots.forEach(function (r) { rest = rest.concat(byRoot[r]); });
+    shuffle(rest);
+    while (chosen.length < n && rest.length) chosen.push(rest.pop());
+    return chosen.slice(0, n).map(buildRound);
   }
 
   function renderSteps() {
