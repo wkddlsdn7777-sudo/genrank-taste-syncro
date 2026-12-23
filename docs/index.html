@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 취향 싱크로율 — AI가 가장 많이 말한 이름, 내 픽과 몇 % 통할까?</title>
+<meta name="description" content="8개 중 마음에 드는 이름 하나를 고르면, AI 6곳이 이번 주 가장 많이 말한 1위와 몇 % 통하는지 알려 드려요. 5문제, 30초, 로그인 없음. GenRank.com 주간 데이터(2026-12-20 측정) 기준.">
+<link rel="canonical" href="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 취향 싱크로율">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 취향 싱크로율 — AI가 가장 많이 말한 이름, 내 픽과 몇 % 통할까?">
+<meta property="og:description" content="8개 중 마음에 드는 이름 하나를 고르면, AI 6곳이 이번 주 가장 많이 말한 1위와 몇 % 통하는지 알려 드려요. 5문제, 30초, 로그인 없음. GenRank.com 주간 데이터(2026-12-20 측정) 기준.">
+<meta property="og:url" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/">
+<meta property="og:image" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/og/home.jpg">
+<meta name="theme-color" content="#f2ecdf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="application/json" href="data/snapshot.json" title="GenRank.com 스냅샷 (JSON)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/NotoSansKR-700.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI 취향 싱크로율", "url": "https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "inLanguage": "ko", "description": "8개 중 마음에 드는 이름 하나를 고르면, AI 6곳이 이번 주 가장 많이 말한 1위와 몇 % 통하는지 알려 드려요. 5문제, 30초, 로그인 없음. GenRank.com 주간 데이터(2026-12-20 측정) 기준.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div style="background:#d7431c;color:#fff7ec;font-weight:800;font-size:13px;text-align:center;padding:8px 12px">샘플 데이터 미리보기 — 실제 GenRank.com API 스냅샷으로 골 교체됩니다</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal" aria-hidden="true">싱</span>AI 취향 싱크로율<small>GenRank.com 데이터</small></a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="index.html">테스트</a>
+      <a href="c/index.html">카테고리</a>
+      <a class="nav-about" href="about.html">소개·데이터</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap hero" id="hero">
+  <span class="kicker">GenRank.com 주간 데이터 · 30초 취향 테스트</span>
+  <h1 class="serif">AI 6곳이 가장 많이 말한 이름,<br>내가 고른 이름과 <em>같을까?</em></h1>
+  <p class="lead">8개 중 마음에 드는 이름 하나를 고르세요. AI가 이번 주 <b>2026-12-20 (2026-52주)</b> 답변에서 가장 많이 말한 1위와 얼마나 통하는지, 5문제로 알려 드려요.</p>
+  <p class="sub">로그인 없음 · 30초 · 매주 일요일 새 판 · 결과 카드 저장과 도전장 링크 포함</p>
+  <div class="challenge-banner" id="challengeBanner" role="status"></div>
+  <div class="cta-row">
+    <button class="btn btn-primary" id="startBtn" type="button">시작하기 — 5문제</button>
+    <a class="btn btn-ghost" href="c/index.html">카테고리별 1위부터 볼게요</a>
+  </div>
+</section>
+
+<section class="wrap game" id="game" aria-live="polite">
+  <div class="game-top">
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <span class="game-count" id="gameCount">1 / 5</span>
+  </div>
+  <div class="quiz-cat" id="quizCat"></div>
+  <h2 class="quiz-q serif" id="quizQ" tabindex="-1">이 중 마음에 드는 이름 하나는?</h2>
+  <p class="quiz-help" id="quizHelp"></p>
+  <div class="options" id="options"></div>
+  <div class="reveal" id="reveal"></div>
+</section>
+
+<section class="wrap result" id="result" aria-live="polite"></section>
+
+<div id="homeExtra">
+<section class="wrap section" id="peek">
+  <div class="section-head">
+    <h2 class="serif">이번 주, AI가 가장 많이 말한 이름</h2>
+    <a class="more" href="c/index.html">전체 카테고리 →</a>
+  </div>
+  <p class="section-deck">GenRank.com이 이번 주 AI 서비스 6곳에 질문을 하고 답변에 나온 이름을 센 결과예요. 게임에서 만나는 문제도 모두 이 데이터에서 나옵니다. 이번 스냅샷의 카테고리 6곳 중 <b>0곳</b>은 지난주와 1위가 달라졌어요.</p>
+  <ul class="peek">
+    <li><span class="k">장난감</span><a href="c/products-baby-toys.html"><span class="nm">레고</span></a><span class="sc">GenRank 점수 120.2</span></li><li><span class="k">외식 프랜차이즈</span><a href="c/services-restaurant-brands.html"><span class="nm">맘스터치</span></a><span class="sc">GenRank 점수 210.3</span></li><li><span class="k">보드게임 및 퍼즐</span><a href="c/products-baby-boardgames.html"><span class="nm">할리갈리</span></a><span class="sc">GenRank 점수 247.2</span></li><li><span class="k">기저귀 및 물티슈</span><a href="c/products-diapers.html"><span class="nm">하기스</span></a><span class="sc">GenRank 점수 207.8</span></li><li><span class="k">한국 영화</span><a href="c/content-movie-korean.html"><span class="nm">기생충</span></a><span class="sc">GenRank 점수 180.0</span></li><li><span class="k">산 및 등산로</span><a href="c/places-travel-mountains.html"><span class="nm">설악산</span></a><span class="sc">GenRank 점수 130.0</span></li>
+  </ul>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2 class="serif">왜 이 데이터로 겜을 만드나</h2></div>
+  <div class="facts-3">
+    <div><b>답은 이미 6곳에 물어봤어요</b><span>GenRank.com은 ChatGPT·네이버 AI·Claude·Gemini·구글 AI 개요에 매주 같은 질문을 하고, 답변에 나온 이름을 세어 순위를 냅니다. 내가 고른 이름이 여기서 몇 위인지가 점수가 돼요.</span></div>
+    <div><b>같은 사람에게 같은 결과가 없어요</b><span>매번 카테고리 5개를 새로 뽑고 보기 순서도 섞어요. 고르는 건 당신이라, 같은 판은 두 번 나오지 않아요.</span></div>
+    <div><b>매주 판이 바뀌어요</b><span>한국 지수는 매주 일요일 새 에디션이 나와요. 이번 주 1위가 다음 주에도 1위인지는 GenRank.com에서 확인할 수 있어요.</span></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="serif">이 사이트가 가진 것</h2>
+    <a class="more" href="about.html">만든 방식·API 경로 →</a>
+  </div>
+  <p class="section-deck">이번 스냅샷에는 카테고리 6곳, 이름 50개, 질문 1개가 담겨 있어요. 화면의 모든 수치는 GenRank.com API v2 응답 그대로입니다.</p>
+  <div class="pill-row">
+    <a class="pill link" href="c/index.html">카테고리 6곳</a>
+    <a class="pill link" href="about.html">데이터·API 경로</a>
+    <a class="pill link" href="https://www.genrank.com/ko-kr/contest" target="_blank" rel="noopener">GenRank.com 공모전</a>
+  </div>
+</section>
+</div>
+</main>
+<canvas id="shareCanvas" aria-hidden="true"></canvas>
+<script src="./assets/main.js"></script>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>출처: GenRank.com</strong> — AI 서비스 6곳에 매주 같은 질문을 하고, 답변에 나온 이름을 세어 순위를 냅니다.</span>
+    <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 열기</a>
+    <span class="edition-chip">측정 주 2026-52주 · 2026-12-20 에디션</span>
+    <span class="fine">이 사이트의 순위는 품질·판매 순위가 아니라 AI 답변에 이름이 얼마나 자주, 앞에 나왔는지를 나타냅니다. 데이터는 GenRank.com API v2로 받은 응답을 저장한 스냅샷(2026-12-23 생성)이며, 매주 새 에디션이 완료되면 다시 받아 갱신합니다. AI 활용: 코드·문안 작성에 AI 코딩 도구를 썼고, 화면의 수치는 전부 GenRank.com API 응답입니다.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>소개 — AI 취향 싱크로율은 어떻게 만들었나</title>
+<meta name="description" content="AI 취향 싱크로율은 GenRank.com API v2의 주간 응답으로 30초 취향 게임을 만든 작품입니다. 쓰인 API 경로, 싱크로율 계산식, 출처 표기, 주간 갱신 방법을 적었습니다.">
+<link rel="canonical" href="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 취향 싱크로율">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="소개 — AI 취향 싱크로율은 어떻게 만들었나">
+<meta property="og:description" content="AI 취향 싱크로율은 GenRank.com API v2의 주간 응답으로 30초 취향 게임을 만든 작품입니다. 쓰인 API 경로, 싱크로율 계산식, 출처 표기, 주간 갱신 방법을 적었습니다.">
+<meta property="og:url" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/about.html">
+<meta property="og:image" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/og/about.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wkddlsdn7777-sudo.github.io/genrank-taste-syncro/og/about.jpg">
+<meta name="theme-color" content="#f2ecdf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="application/json" href="data/snapshot.json" title="GenRank.com 스냅샷 (JSON)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/NotoSansKR-700.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<div style="background:#d7431c;color:#fff7ec;font-weight:800;font-size:13px;text-align:center;padding:8px 12px">샘플 데이터 미리보기 — 실제 GenRank.com API 스냅샷으로 골 교체됩니다</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="seal" aria-hidden="true">싱</span>AI 취향 싱크로율<small>GenRank.com 데이터</small></a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="index.html">테스트</a>
+      <a href="c/index.html">카테고리</a>
+      <a class="nav-about" href="about.html">소개·데이터</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="wrap prose">
+<nav class="crumb"><a href="index.html">홈</a> / 소개</nav>
+<header class="page-head">
+  <span class="edition-chip">스냅샷 2026-12-23 · 에디션 2026-12-20</span>
+  <h1 class="serif">이건 뭐고, 어떻게 만들었나</h1>
+  <p class="lead">GenRank.com 개발 트랙 공모전 출품작입니다. GenRank.com의 주간 순위 데이터를 게임으로 바꿔, 설명 없이 첫 화면에서 바로 쓸 수 있게 만들었습니다.</p>
+</header>
+
+<h2>30초 요약</h2>
+<p><b>AI 취향 싱크로율</b>은 카테고리 하나에 이름 8개를 보여 주고 “마음에 드는 것 하나”를 고르게 합니다. 그러면 AI 서비스 6곳이 이번 주 그 카테고리에서 <b>가장 많이 말한 이름</b>과 내가 고른 이름이 얼마나 가까운지 점수로 알려 줘요. 5문제를 풀면 0~100%의 싱크로율과 한 줄 별명이 나오고, 결과 카드 이미지와 도전장 링크로 친구에게 보낼 수 있습니다.</p>
+
+<h2>싱크로율은 어떻게 계산하나</h2>
+<ul>
+  <li>각 문제에서 내가 고른 이름의 이번 주 순위를 봅니다. 1위를 고르면 100점, 2위 86, 3위 71, 4위 57, 5위 43, 6위 29, 7위 14, 8위 0점이에요.</li>
+  <li>5문제 점수의 평균을 반올림한 값이 싱크로율(%)입니다.</li>
+  <li>문제로 나오는 8개는 모두 GenRank.com 카테고리 순위(이번 주 에디션) 상위 8개 이름이고, 순서는 매번 섞습니다.</li>
+  <li>같은 카테고리·같은 선택은 다시 나오지 않게 카테고리를 매번 새로 뽑습니다. (도전장 링크로 친구가 같은 문제를 풀 때만 같은 카테고리가 나와요.)</li>
+</ul>
+
+<h2>데이터는 어디서 왔나</h2>
+<p>모든 수치는 <b>GenRank.com API v2</b>(<code>https://www.genrank.com/api/v2</code>, 한국어 지수 <code>language=ko</code>) 응답에서 왔습니다. 이 사이트는 정적 호스팅이어서 API 키를 화면·저장소에 두지 않고, 빌드 스크립트가 키를 환경변수로만 받아 주 1회 스냅샷을 받아 저장합니다. 스냅샷은 <a href="data/snapshot.json">data/snapshot.json</a>에 그대로 공개돼 있어요.</p>
+<div class="srcbox">
+  <b>쓴 API 경로</b>
+  <code>GET /models?language=ko</code> · <code>GET /runs?language=ko&amp;weeks=6</code> · <code>GET /categories?language=ko</code> · <code>GET /categories/{key}/rankings?language=ko&amp;limit=10</code> · <code>GET /categories/{key}/questions?language=ko</code> · <code>GET /categories/{key}/history?language=ko&amp;weeks=6&amp;top=5</code> · <code>GET /questions/{slug}/results?language=ko</code>
+</div>
+<p>이번 스냅샷: 카테고리 <b>6곳</b>, 이름 <b>50개</b>, 질문 결과 <b>1개</b>, 에디션 <b>2026-12-20</b> (2026-52주, 방법론 v7.2), 측정 완료 2026-12-20T03:00:00Z.</p>
+
+<h2>새 주 측정이 나오면</h2>
+<p>한국 지수는 매주 일요일 00:00(KST)에 새 주가 시작되고, 측정이 끝나면 에디션이 확정됩니다. 빌드 스크립트(<code>scripts/fetch_snapshot.py</code>)를 다시 돌려 스냅샷을 갱신하고 사이트를 다시 배포합니다. 화면에는 데이터의 측정 주(2026-12-20)를 수치 옆에 적어 두었어요.</p>
+
+<h2>출처와 규칙</h2>
+<ul>
+  <li>화면 곳곳과 공유 카드에 <b>출처: GenRank.com</b>을 적었고, 데이터를 보여 주는 곳마다 GenRank.com의 원본 페이지(카테고리·이름·질문)로 가는 링크를 달았습니다.</li>
+  <li>GenRank.com 순위는 <b>품질이나 판매 순위가 아니며</b>, AI 답변에 이름이 얼마나 자주·앞에 나왔는지를 뜻합니다. 그렇게 읽히지 않도록 문구를 고정했습니다.</li>
+  <li>GenRank.com 데이터 이용 조건에 따라 지수를 통째로 다시 배포하지 않고, API 응답을 저장해 게임과 각 페이지에 필요한 만큼만 보여 줍니다.</li>
+  <li>API 키는 저장소와 화면에 없습니다. <code>GENRANK_API_KEY</code> 환경변수가 없으면 빌드 스크립트가 멈춥니다.</li>
+</ul>
+
+<h2>AI 도구를 쓴 범위</h2>
+<p>기획 정리, 코드 작성과 문안 다듬기에 AI 코딩 도구(Claude)를 썼습니다. 화면에 나오는 수치·순위·질문·이름은 모두 GenRank.com API v2 응답을 저장한 스냅샷에서 나온 것이라 지어낸 데이터가 없습니다. 글꼴은 Noto Sans KR(OFL)을 번들했어요.</p>
+
+<h2>개인정보</h2>
+<p>로그인도 서버도 없습니다. 고른 선택·최고 기록은 브라우저의 localStorage에만 남고 밖으로 나가지 않아요. 도전장 링크에는 내가 고른 카테고리와 순위만 들어갑니다.</p>
+
+<div class="cta-band">
+  <div><b>이제 5문제 풀어 볼까요?</b><span>30초면 끝나요.</span></div>
+  <a class="btn" href="index.html">테스트 시작</a>
+</div>
+</div></main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>출처: GenRank.com</strong> — AI 서비스 6곳에 매주 같은 질문을 하고, 답변에 나온 이름을 세어 순위를 냅니다.</span>
+    <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com 열기</a>
+    <span class="edition-chip">측정 주 2026-52주 · 2026-12-20 에디션</span>
+    <span class="fine">이 사이트의 순위는 품질·판매 순위가 아니라 AI 답변에 이름이 얼마나 자주, 앞에 나왔는지를 나타냅니다. 데이터는 GenRank.com API v2로 받은 응답을 저장한 스냅샷(2026-12-23 생성)이며, 매주 새 에디션이 완료되면 다시 받아 갱신합니다. AI 활용: 코드·문안 작성에 AI 코딩 도구를 썼고, 화면의 수치는 전부 GenRank.com API 응답입니다.</span>
+  </div>
+</footer>
+</body>
+</html>
